@@ -1,5 +1,5 @@
-from Exercise_1.tree import Tree, Node
-
+from tree import Tree, Node
+import pytest
 
 def test_insert_builds_binary_search_tree():
     my_tree = Tree(Node(15))
@@ -22,3 +22,5 @@ def test_plot_returns_edges():
     root.left.left = Node(3)
 
     assert Tree(root).plot() == [[10, 5], [10, 15], [5, 3]]
+
+pytest.main()

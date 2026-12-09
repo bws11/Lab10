@@ -1,4 +1,4 @@
-from Exercise_1.node import Node
+from node import Node
 
 class Tree:
     def __init__(self, root: Node):
@@ -26,9 +26,9 @@ class Tree:
         while node:
             if node is None:
                 return node
-            elif key < node:
+            elif key < node.data:
                 node = node.left
-            elif key > node:
+            elif key > node.data:
                 node = node.right
             elif key == node.data:
                 return node
