@@ -1,3 +1,4 @@
+from Exercise_2.implementation_wth_classes import Graph
 from Exercise_2.searching import *
 
 
@@ -30,3 +31,29 @@ def test_depth_first_search_follows_each_branch_before_backtracking():
     })
 
     assert depth_first_search(graph, "A") == ["A", "B", "D", "C"]
+
+
+def create_class_graph():
+    graph = Graph()
+    for node_1, node_2 in [
+        ("A", "B"),
+        ("A", "C"),
+        ("B", "D"),
+        ("C", "D"),
+        ("X", "Y"),
+    ]:
+        graph.add_edge(node_1, node_2)
+    return graph
+
+
+def test_class_graph_breadth_first_search():
+    graph = create_class_graph()
+
+    assert graph.breadth_first_search("A") == ["A", "B", "C", "D"]
+
+
+def test_class_graph_depth_first_search():
+    graph = create_class_graph()
+
+    assert graph.depth_first_search("A") == ["A", "B", "D", "C"]
+    
