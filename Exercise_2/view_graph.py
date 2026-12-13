@@ -1,13 +1,24 @@
 import networkx as nx
 import matplotlib.pyplot as plt
 
-G = nx.Graph()
-# add edges
-G.add_edges_from([
+# Verticies: 8
+# Edges: 10
+
+# Direct neighbours of node A: B, C, D
+
+graph = nx.Graph()
+graph.add_edges_from([
     ("A", "B"),
     ("A", "C"),
-    ("B", "D")
+    ("A", "D"),
+    ("B", "E"),
+    ("B", "F"),
+    ("E", "F"),
+    ("F", "H"),
+    ("H", "C"),
+    ("H", "G"),
+    ("G", "D")
 ])
 
-nx.draw(G, with_labels=True)
+nx.draw(graph, with_labels=True)
 plt.show()
